@@ -1,0 +1,33 @@
+name: FrioFrame
+options:
+  deploymentTarget:
+    iOS: '16.0'
+targets:
+  FrioFrame:
+    type: application
+    platform: iOS
+    sources:
+      - CaptureGuard.h
+      - CaptureGuard.m
+      - Diagnostics.swift
+      - CapturePrototype.swift
+      - ManualModel.swift
+      - ShutterGuide.swift
+      - PreviewSurface.swift
+      - PreviewPolicy.swift
+      - RecordingInteraction.swift
+      - CameraScreen.swift
+      - FrioFrameApp.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.frioframe.personal
+        SWIFT_VERSION: '5.0'
+        SWIFT_OBJC_BRIDGING_HEADER: CaptureGuard.h
+        MARKETING_VERSION: '0.1.2'
+        CURRENT_PROJECT_VERSION: '3'
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSCameraUsageDescription: 'Gravar vídeos com a câmera principal.'
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: 'Gravar áudio junto ao vídeo.'
+        INFOPLIST_KEY_UIFileSharingEnabled: YES
+        INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait

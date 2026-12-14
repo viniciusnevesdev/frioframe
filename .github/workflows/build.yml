@@ -1,0 +1,28 @@
+name: Build FrioFrame IPA
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preflight and build
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-evidence
+          { xcodebuild -version; xcrun --sdk iphoneos --show-sdk-version; bash preflight.sh; bash build-ipa.sh; } 2>&1 | tee ci-evidence/build.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FrioFrame-IPA
+          path: build/FrioFrame.ipa
+          if-no-files-found: error
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: FrioFrame-build-diagnostics
+          path: ci-evidence
+          retention-days: 3

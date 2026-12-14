@@ -1,0 +1,4 @@
+build/
+ci-evidence/
+*.ipa
+.DS_Store
